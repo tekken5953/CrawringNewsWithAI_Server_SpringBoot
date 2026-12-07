@@ -1,0 +1,7 @@
+build/
+.gradle/
+data/
+*.log
+application-local.yml
+.idea/
+*.iml
