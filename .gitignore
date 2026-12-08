@@ -1,7 +1,9 @@
 build/
 .gradle/
+.gradle-*/
 data/
 *.log
 application-local.yml
 .idea/
 *.iml
+.vscode/

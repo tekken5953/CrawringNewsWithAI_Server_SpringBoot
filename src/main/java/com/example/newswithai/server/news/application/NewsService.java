@@ -44,6 +44,7 @@ public class NewsService {
      * 뉴스 상세 정보를 조회한다.
      * 본문이 아직 없을 때만 원문을 수집해 저장하므로 불필요한 외부 요청을 줄인다.
      */
+    @SuppressWarnings("null")
     public Optional<NewsDetailResponse> findDetail(Long id) {
         return repository.findById(id).map(article -> {
             if (article.getContent() == null || article.getContent().isBlank()) {

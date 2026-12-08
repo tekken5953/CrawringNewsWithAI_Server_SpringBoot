@@ -51,12 +51,42 @@ Android 앱과 독립적으로 실행되는 Spring Boot 서버입니다.
 
 ## 실행
 
-Android 프로젝트의 Gradle wrapper를 복사하지 않고, IDE에서 이 폴더를 Gradle 프로젝트로 열어 실행할 수 있습니다.
+기본 프로필은 PostgreSQL입니다. PostgreSQL이 로컬에서 실행 중이어야 합니다.
+
+```powershell
+docker compose up -d postgres
+```
+
+서버는 IDE에서 이 폴더를 Gradle 프로젝트로 열어 실행할 수 있습니다.
 Gradle이 설치되어 있다면 다음 명령을 사용합니다.
 
 ```powershell
 gradle bootRun
 ```
+
+H2 파일 DB가 필요할 때만 다음처럼 프로필을 바꿉니다.
+
+```powershell
+gradle bootRun --args='--spring.profiles.active=h2'
+```
+
+PostgreSQL 접속 정보는 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` 환경변수로 변경할 수 있습니다.
+
+## 데이터베이스 Migration
+
+데이터베이스 구조는 Flyway Migration 파일로 관리합니다.
+
+```text
+src/main/resources/db/migration/
+├─ V1__create_initial_schema.sql
+└─ V2__변경내용.sql
+```
+
+새로운 테이블이나 컬럼을 추가할 때는 이미 적용된 파일을 수정하지 않고 새로운 버전 파일을 추가합니다. 서버가 시작되면 Flyway가 미적용 파일을 순서대로 실행하고 `flyway_schema_history` 테이블에 적용 이력을 저장합니다.
+
+현재 PostgreSQL과 H2 프로필은 기존 개발 DB를 초기 기준 버전으로 편입할 수 있도록 `baseline-on-migrate`를 사용합니다. 운영 환경에서는 대상 DB를 확인한 후 명시적으로 기준 버전을 설정하는 것을 권장합니다.
+
+Hibernate는 엔티티와 DB 스키마가 일치하는지만 검사하도록 `ddl-auto: validate`를 사용합니다. 따라서 엔티티 변경만으로 DB 구조가 자동 변경되지 않습니다.
 
 API:
 

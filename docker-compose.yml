@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: newswithai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: newswithai
+      POSTGRES_USER: newswithai
+      POSTGRES_PASSWORD: newswithai
+    ports:
+      - "5432:5432"
+    volumes:
+      - newswithai-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  newswithai-postgres-data:

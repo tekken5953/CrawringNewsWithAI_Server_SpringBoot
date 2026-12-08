@@ -34,6 +34,7 @@ public class BookmarkService {
 
     /** 뉴스가 존재하고 중복 북마크가 아닐 때 북마크를 저장한다. */
     @Transactional
+    @SuppressWarnings("null")
     public BookmarkResponse add(UUID ownerId, Long articleId) {
         if (bookmarkRepository.findByOwnerIdAndArticleId(ownerId, articleId).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "이미 저장된 북마크입니다.");
@@ -45,6 +46,7 @@ public class BookmarkService {
 
     /** 사용자 소유의 북마크만 삭제한다. */
     @Transactional
+    @SuppressWarnings("null")
     public void remove(UUID ownerId, Long articleId) {
         Bookmark bookmark = bookmarkRepository.findByOwnerIdAndArticleId(ownerId, articleId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "북마크를 찾을 수 없습니다."));

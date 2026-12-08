@@ -20,6 +20,7 @@ public class InterestKeywordService {
 
     /** 사용자별 관심 키워드를 최신 등록 순서로 반환한다. */
     @Transactional(readOnly = true)
+    @SuppressWarnings("null")
     public List<String> findAll(UUID ownerId) {
         return repository.findByOwnerIdOrderByCreatedAtDesc(ownerId).stream()
                 .map(InterestKeyword::getKeyword)
@@ -42,6 +43,7 @@ public class InterestKeywordService {
 
     /** 사용자 소유의 관심 키워드를 삭제한다. */
     @Transactional
+    @SuppressWarnings("null")
     public void remove(UUID ownerId, String keyword) {
         InterestKeyword interestKeyword = repository.findByOwnerIdAndKeyword(ownerId, keyword.trim())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "키워드를 찾을 수 없습니다."));
