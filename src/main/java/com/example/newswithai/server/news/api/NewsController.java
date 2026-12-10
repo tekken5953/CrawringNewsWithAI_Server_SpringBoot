@@ -3,7 +3,6 @@ package com.example.newswithai.server.news.api;
 import com.example.newswithai.server.news.application.NewsService;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,11 +24,11 @@ public class NewsController {
 
     @GetMapping
     /** 카테고리와 페이지 조건으로 뉴스 목록을 반환한다. */
-    public Page<NewsResponse> getNews(
+    public NewsPageResponse getNews(
             @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") @Min(0) int page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(50) int size) {
-        return service.find(category, page, size);
+        return NewsPageResponse.from(service.find(category, page, size));
     }
 
     @GetMapping("/{id}")

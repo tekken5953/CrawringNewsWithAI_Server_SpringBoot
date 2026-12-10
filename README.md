@@ -42,7 +42,7 @@ Android 앱과 독립적으로 실행되는 Spring Boot 서버입니다.
 
 ## 포함 기능
 
-- 30분 주기 Naver 뉴스 수집
+- 1시간 주기 Naver 뉴스 수집
 - URL 기준 중복 제거
 - H2 파일 DB 기본 설정
 - PostgreSQL 환경변수 전환 지원
@@ -91,6 +91,7 @@ Hibernate는 엔티티와 DB 스키마가 일치하는지만 검사하도록 `dd
 API:
 
 ```text
+POST /api/v1/session
 GET  /api/v1/news?category=정치&page=0&size=20
 GET  /api/v1/news/{id}
 POST /api/v1/news/collection/run
@@ -101,6 +102,8 @@ GET  /api/v1/me/keywords
 POST /api/v1/me/keywords
 DELETE /api/v1/me/keywords/{keyword}
 ```
+
+Android 앱 연동 규칙은 [docs/ANDROID_INTEGRATION.md](docs/ANDROID_INTEGRATION.md)에서 관리한다.
 
 북마크와 관심 키워드 API는 익명 세션의 `JSESSIONID` 쿠키를 사용한다.
 먼저 세션 생성 API를 호출하면 서버가 소유자 UUID를 세션에 저장하고 쿠키를 발급한다.
@@ -121,4 +124,4 @@ Android 클라이언트는 세션 쿠키를 요청 간 보관해야 한다.
 gradle bootRun
 ```
 
-다음 단계에서 기사 본문 추출, AI 번역·요약, 회원 인증, 북마크 API, Flyway migration을 추가합니다.
+AI 번역·요약은 후순위로 보류하고, 현재는 Android 앱의 API·세션·Room 캐시 연동을 우선한다.
